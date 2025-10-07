@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rataiada Automações &bull; Central de Scripts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-light: #1a1a1a;
+            --primary: #6a11cb;
+            --primary-light: #8a2be2;
+            --primary-dark: #4a0d9b;
+            --accent: #00d4ff;
+            --accent-dark: #0099cc;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            --spacing-3xl: 4rem;
+            --spacing-4xl: 6rem;
+            --font-family: "Urbanist", sans-serif;
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-full: 9999px;
+            --shadow-primary: 0 4px 15px rgba(106, 17, 203, 0.3);
+            --shadow-glow: 0 0 20px rgba(106, 17, 203, 0.5);
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(106, 17, 203, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50% 50%, 50% 50%, 25px 25px, 25px 25px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 15, 15, 0.95);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            transition: all var(--transition-normal);
+        }
+
+        header.scrolled {
+            padding: 0.7rem 0;
+            background: rgba(10, 10, 10, 0.98);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all var(--transition-normal);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+            filter: grayscale(100%) brightness(200%);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 15px;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width var(--transition-normal);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(106, 17, 203, 0.1) 0%, transparent 70%);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(106, 17, 203, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(106, 17, 203, 0.5);
+            line-height: 1.1;
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            font-size: 16px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(106, 17, 203, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Scripts Section */
+        .scripts-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .scripts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .script-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            transition: all var(--transition-normal);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .script-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .script-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), var(--shadow-glow);
+            border-color: rgba(106, 17, 203, 0.3);
+        }
+
+        .script-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-category {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .card-status {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: var(--radius-md);
+        }
+
+        .status-ativo {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .status-beta {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .status-offline {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            color: white;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .card-author, .card-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .card-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-weight: 600;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .script-card:hover .card-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-color: transparent;
+        }
+
+        .card-button.offline {
+            background-color: rgba(107, 114, 128, 0.2);
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .card-button.offline:hover {
+            background-color: rgba(107, 114, 128, 0.2);
+            color: #9ca3af;
+            transform: none;
+        }
+
+        /* Floating elements */
+        .floating-icon {
+            position: absolute;
+            font-size: 30px;
+            color: var(--text-primary);
+            opacity: 0.15;
+            animation: move 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes move {
+            0% { transform: translateY(-100px) translateX(0); }
+            100% { transform: translateY(110vh) translateX(50vw); }
+        }
+
+        /* Particles */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(145deg, #0a0a0a, var(--bg-dark));
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            max-width: 400px;
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 50px;
+            filter: grayscale(100%) brightness(200%);
+        }
+
+        .footer-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .link-group h4 {
+            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .link-group ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-group a {
+            color: var(--text-secondary);
+            transition: color var(--transition-normal);
+            position: relative;
+            padding-left: 0;
+            transition: all var(--transition-normal);
+        }
+
+        .link-group a::before {
+            content: '▸';
+            position: absolute;
+            left: -15px;
+            opacity: 0;
+            transition: all var(--transition-normal);
+            color: var(--primary);
+        }
+
+        .link-group a:hover {
+            color: var(--primary);
+            padding-left: 15px;
+        }
+
+        .link-group a:hover::before {
+            opacity: 1;
+            left: 0;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-credits {
+            color: var(--text-secondary);
+        }
+
+        .footer-credits strong {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* New Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(106, 17, 203, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(106, 17, 203, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(106, 17, 203, 0);
+            }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            transition: all var(--transition-normal);
+            z-index: 100;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .scroll-indicator.visible {
+            opacity: 1;
+        }
+
+        .scroll-indicator:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Enhanced Card Effects */
+        .script-card .card-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--bg-dark);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card {
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-normal);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-primary);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 15, 15, 0.95);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                border-top: 1px solid var(--border-color);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .scripts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Floating Icons -->
+    <i class="fab fa-js floating-icon" style="top:10%;left:20%;animation-duration:25s;"></i>
+    <i class="fab fa-python floating-icon" style="top:50%;left:10%;animation-duration:30s;"></i>
+    <i class="fab fa-chrome floating-icon" style="top:20%;left:80%;animation-duration:22s;"></i>
+    <i class="fas fa-code floating-icon" style="top:70%;left:60%;animation-duration:28s;"></i>
+    <i class="fas fa-terminal floating-icon" style="top:30%;left:40%;animation-duration:24s;"></i>
+    <i class="fab fa-github floating-icon" style="top:80%;left:25%;animation-duration:26s;"></i>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-robot"></i>
+                    Rataiada Automações
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#scripts">Scripts</a></li>
+                    <li><a href="#stats">Estatísticas</a></li>
+                    <li><a href="https://discord.gg/9a2SqYc5" target="_blank">Suporte</a></li>
+                    <li><a href="https://discord.gg/9a2SqYc5" target="_blank">Comunidade</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Rataiada Automações</h1>
+                <h2>HACKS & AUTOMAÇÕES PARA SALA DO FUTURO</h2>
+                <p>
+                    Acesse todas as plataformas com scripts da Rataiada. 
+                    Ferramentas desenvolvidas para otimizar sua experiência na Sala do Futuro e outras plataformas educacionais.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#scripts" class="btn btn-primary pulse-animation">
+                        <i class="fas fa-code"></i> Ver Scripts
+                    </a>
+                    <a href="https://discord.gg/y4wwFnHuyW" target="_blank" class="btn btn-secondary">
+                        <i class="fab fa-discord"></i> Entrar na Comunidade
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">
+                    <i class="fas fa-chart-line"></i> Nossos Números
+                </span>
+                <h2 class="section-title">Impacto da Comunidade</h2>
+                <p class="section-description">
+                    Veja o alcance e impacto das nossas ferramentas na comunidade estudantil
+                </p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">12+</div>
+                    <div class="stat-label">Scripts Desenvolvidos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2K+</div>
+                    <div class="stat-label">Usuários Ativos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Desenvolvedores</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Suporte Ativo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts Section -->
+    <section id="scripts" class="scripts-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">
+                    <i class="fas fa-bolt"></i> Scripts Disponíveis
+                </span>
+                <h2 class="section-title">Ferramentas Inteligentes</h2>
+                <p class="section-description">
+                    Nossa suíte completa de automações desenvolvidas com tecnologia de ponta para revolucionar 
+                    sua experiência de aprendizado na Sala do Futuro
+                </p>
+            </div>
+
+            <div class="scripts-grid">
+                <!-- Script 1 -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Leitura</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Leiasp</h3>
+                    <p class="card-description">
+                        Plataforma de leitura com scripts para facilitar o acesso e compreensão de textos. 
+                        Ideal para estudos e pesquisas.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: flowings e cupiditys
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+
+                <!-- Script 2 -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Tarefas</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Tarefas</h3>
+                    <p class="card-description">
+                        Sistema de gerenciamento de tarefas com automações para organizar e cumprir 
+                        atividades escolares.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: biscurim
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Aproveite
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+
+                <!-- Script 3 - KhanWare (AGORA ONLINE) -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Educação</span>
+                        <span class="card-status status-ativo">Ativo</span>
+                    </div>
+                    <h3 class="card-title">KhanWare</h3>
+                    <p class="card-description">
+                        Scripts para a plataforma Khan Academy, facilitando a conclusão de exercícios e atividades.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: ?
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Aproveite
+                        </div>
+                    </div>
+                    <a href="https://khan-orpin.vercel.app/" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Acessar Script
+                    </a>
+                </div>
+
+                <!-- Script 4 -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Idiomas</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Speak</h3>
+                    <p class="card-description">
+                        Ferramentas para praticar e melhorar a pronúncia em idiomas estrangeiros 
+                        com correção automatizada.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: cupiditys
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Aproveite
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+
+                <!-- Script 5 -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Redação</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Redação</h3>
+                    <p class="card-description">
+                        Ambiente para produção de redações com correções automáticas e 
+                        sugestões de melhorias textuais.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: cupiditys
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Aproveite
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+
+                <!-- Script 6 -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-square-root-alt"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Matemática</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Matific</h3>
+                    <p class="card-description">
+                        Plataforma de matemática com scripts para resolução automatizada de 
+                        exercícios e problemas.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: cupiditys
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Aproveite
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+
+                <!-- Script 7 - Apostilas -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Estudos</span>
+                        <span class="card-status status-ativo">Ativo</span>
+                    </div>
+                    <h3 class="card-title">Apostilas</h3>
+                    <p class="card-description">
+                        Biblioteca digital com materiais de estudo e scripts para facilitar 
+                        o aprendizado de diversos conteúdos.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: snttoswx
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="https://apostila-eta.vercel.app/" target="_blank" class="card-button">
+                        <i class="fas fa-external-link-alt"></i> Acessar Script
+                    </a>
+                </div>
+
+                <!-- Script 8 - Prepara SP -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Preparação</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Prepara SP</h3>
+                    <p class="card-description">
+                        Ferramentas para a plataforma Prepara SP, auxiliando na preparação 
+                        para vestibulares e exames.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: crimsonstrauss
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+
+                <!-- Script 9 - Expansão -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Expansão</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Expansão</h3>
+                    <p class="card-description">
+                        Plataforma de expansão com scripts para facilitar o acesso e 
+                        aproveitamento de conteúdos educacionais.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: cmsphacks
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+
+                <!-- Script 10 - Taskitos -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Tarefas</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Taskitos</h3>
+                    <p class="card-description">
+                        Sistema de gerenciamento de tarefas com automações para organizar e 
+                        cumprir atividades de forma eficiente.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: cupiditys
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+
+                <!-- Script 11 - Alura -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Educação</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Alura</h3>
+                    <p class="card-description">
+                        Scripts para a plataforma Alura, facilitando a conclusão de cursos e 
+                        atividades de programação.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: crimsonstrauss
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+
+                <!-- Script 12 - Tarefas Crimson -->
+                <div class="script-card">
+                    <div class="card-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="card-header">
+                        <span class="card-category">Tarefas</span>
+                        <span class="card-status status-offline">Offline</span>
+                    </div>
+                    <h3 class="card-title">Tarefas Crimson</h3>
+                    <p class="card-description">
+                        Sistema de gerenciamento de tarefas desenvolvido por crimsonstrauss 
+                        para otimizar a produtividade.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-author">
+                            <i class="fas fa-user"></i> Desenvolvido por: crimsonstrauss
+                        </div>
+                        <div class="card-date">
+                            <i class="fas fa-calendar"></i> Atualizado: 2025
+                        </div>
+                    </div>
+                    <a href="#" class="card-button offline">
+                        <i class="fas fa-external-link-alt"></i> Script Offline
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <a href="#" class="logo">
+                            <i class="fas fa-robot"></i>
+                            Rataiada Automações
+                        </a>
+                    </div>
+                    <p class="footer-description">
+                        Ferramentas desenvolvidas por estudantes para otimizar a experiência na Sala do Futuro
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="#scripts">Scripts</a></li>
+                            <li><a href="#stats">Estatísticas</a></li>
+                            <li><a href="https://discord.gg/9a2SqYc5" target="_blank">Suporte</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>Comunidade</h4>
+                        <ul>
+                            <li><a href="https://discord.gg/9a2SqYc5" target="_blank">Discord</a></li>
+                            <li><a href="https://instagram.com/rochwxs" target="_blank">Instagram</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-credits">
+                    <p>Desenvolvido por <strong>Rataiada Team</strong> &copy; <span id="year">2025</span></p>
+                </div>
+                <div class="social-links">
+                    <a href="https://instagram.com/rochwxs" target="_blank" class="social-link instagram">
+                        <i class="fab fa-instagram"></i> @rataiada.automacoes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-indicator" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Efeito de partículas no background
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particlesArray = [];
+            
+            // Configurar canvas
+            function setupCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            // Classe Partícula
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = Math.random() * 1 - 0.5;
+                    this.speedY = Math.random() * 1 - 0.5;
+                    this.color = `rgba(106, 17, 203, ${Math.random() * 0.3 + 0.1})`;
+                }
+                
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    if (this.x > canvas.width || this.x < 0) {
+                        this.speedX = -this.speedX;
+                    }
+                    if (this.y > canvas.height || this.y < 0) {
+                        this.speedY = -this.speedY;
+                    }
+                }
+                
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            // Inicializar partículas
+            function init() {
+                particlesArray = [];
+                const numberOfParticles = (canvas.width * canvas.height) / 9000;
+                
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+            
+            // Conectar partículas próximas
+            function connect() {
+                const maxDistance = 100;
+                for (let a = 0; a < particlesArray.length; a++) {
+                    for (let b = a; b < particlesArray.length; b++) {
+                        const dx = particlesArray[a].x - particlesArray[b].x;
+                        const dy = particlesArray[a].y - particlesArray[b].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < maxDistance) {
+                            ctx.strokeStyle = `rgba(106, 17, 203, ${1 - distance/maxDistance})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+            
+            // Animação
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                }
+                
+                connect();
+                requestAnimationFrame(animate);
+            }
+            
+            // Inicializar e começar animação
+            setupCanvas();
+            init();
+            animate();
+            
+            // Reconfigurar ao redimensionar a janela
+            window.addEventListener('resize', () => {
+                setupCanvas();
+                init();
+            });
+        }
+
+        // Menu mobile
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            const scrollToTop = document.getElementById('scrollToTop');
+            
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Mostrar/ocultar botão de voltar ao topo
+            if (window.scrollY > 300) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+        });
+
+        // Iniciar partículas quando a página carregar
+        window.addEventListener('load', initParticles);
+
+        // Animação de scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Atualizar o ano no footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Desativar cliques em botões offline
+        document.querySelectorAll('.card-button.offline').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Este script está temporariamente offline. Tente novamente mais tarde.');
+            });
+        });
+
+        // Botão de voltar ao topo
+        document.getElementById('scrollToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animação de entrada para as seções
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animação
+        document.querySelectorAll('.script-card, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
